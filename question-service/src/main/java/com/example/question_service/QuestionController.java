@@ -1,3 +1,4 @@
+
 package com.example.question_service;
 
 import org.springframework.web.bind.annotation.*;
@@ -26,6 +27,12 @@ public class QuestionController {
     @GetMapping("/exam/{examId}")
     public List<Question> getQuestionsByExam(@PathVariable String examId) {
         return questionRepository.findByExamId(examId);
+    }
+
+    @GetMapping("/{id}")
+    public Question getQuestionById(@PathVariable String id) {
+        return questionRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Question not found"));
     }
 
     @DeleteMapping("/{id}")

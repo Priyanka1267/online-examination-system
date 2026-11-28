@@ -1,3 +1,4 @@
+
 package com.example.evaluation_service;
 
 import org.springframework.web.bind.annotation.*;
@@ -8,15 +9,28 @@ import java.util.List;
 public class EvaluationController {
 
     private final EvaluationRepository evaluationRepository;
+    private final EvaluationService evaluationService;
 
-    public EvaluationController(EvaluationRepository evaluationRepository) {
+    public EvaluationController(
+            EvaluationRepository evaluationRepository,
+            EvaluationService evaluationService) {
         this.evaluationRepository = evaluationRepository;
+        this.evaluationService = evaluationService;
     }
 
     @PostMapping
     public Evaluation saveEvaluation(@RequestBody Evaluation evaluation) {
         evaluation.setStatus("EVALUATED");
         return evaluationRepository.save(evaluation);
+    }
+
+    @PostMapping("/submission/{submissionId}")
+    public Evaluation evaluateSubmission(
+            @PathVariable String submissionId,
+            @RequestParam(defaultValue = "1") int marksPerQuestion) {
+
+        return evaluationService.evaluateSubmission(
+                submissionId, marksPerQuestion);
     }
 
     @GetMapping

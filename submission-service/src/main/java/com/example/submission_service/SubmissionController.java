@@ -33,4 +33,9 @@ public class SubmissionController {
     public List<Submission> getByExam(@PathVariable String examId) {
         return submissionRepository.findByExamId(examId);
     }
+    @GetMapping("/{id}")
+public Submission getSubmissionById(@PathVariable String id) {
+    return submissionRepository.findById(id)
+            .orElseThrow(() -> new RuntimeException("Submission not found"));
+}
 }

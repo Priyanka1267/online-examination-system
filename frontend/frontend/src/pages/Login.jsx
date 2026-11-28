@@ -13,52 +13,55 @@ function Login() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const handleLogin = (e) => {
-    e.preventDefault();
+  
+const handleLogin = async (e) => {
+  e.preventDefault();
+  setLoading(true);
 
-    setLoading(true);
-
-    // Student login
-    if (
-      role === "student" &&
-      email === "student@priya.com" &&
-      password === "Priya123"
-    ) {
-      localStorage.setItem("role", "student");
-      localStorage.setItem(
-        "user",
-        JSON.stringify({
-          name: "Student",
+  try {
+    const response = await fetch(
+      "http://localhost:8080/api/auth/login",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
           email: email,
-        })
-      );
+          password: password,
+        }),
+      }
+    );
 
+    const result = await response.text();
+
+    if (!response.ok) {
+      alert(result || "Invalid email or password");
+      setLoading(false);
+      return;
+    }
+
+    localStorage.setItem("role", role);
+    localStorage.setItem(
+      "user",
+      JSON.stringify({
+        name: email.split("@")[0],
+        email: email,
+      })
+    );
+
+    if (role === "student") {
       window.location.href = "/dashboard";
-      return;
-    }
-
-    // Admin login
-    if (
-      role === "admin" &&
-      email === "admin@priya.com" &&
-      password === "Priya1267"
-    ) {
-      localStorage.setItem("role", "admin");
-      localStorage.setItem(
-        "user",
-        JSON.stringify({
-          name: "Admin",
-          email: email,
-        })
-      );
-
+    } else {
       window.location.href = "/admin";
-      return;
     }
 
+  } catch (error) {
+    alert("Unable to connect to Auth Service");
     setLoading(false);
-    alert("Invalid email or password");
-  };
+  }
+};
+
 
   return (
     <div className="login-page">

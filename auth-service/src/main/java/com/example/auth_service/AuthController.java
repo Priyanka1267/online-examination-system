@@ -42,4 +42,20 @@ public AuthController(UserRepository userRepository, BCryptPasswordEncoder encod
 
         return ResponseEntity.ok("Login successful");
     }
+
+@PostMapping("/reset-password")
+public ResponseEntity<?> resetPassword(@RequestBody User user) {
+
+    User existing = userRepository.findByEmail(user.getEmail()).orElse(null);
+
+    if (existing == null) {
+        return ResponseEntity.status(404).body("User not found");
+    }
+
+    existing.setPassword(encoder.encode(user.getPassword()));
+    userRepository.save(existing);
+
+    return ResponseEntity.ok("Password reset successful");
+}
+
 }
