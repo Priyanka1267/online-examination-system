@@ -7,13 +7,17 @@ import org.springframework.web.client.RestTemplate;
 @Service
 public class EvaluationService {
 
-    private final EvaluationRepository evaluationRepository;
-    private final RestTemplate restTemplate;
+    
+private final EvaluationRepository evaluationRepository;
+private final RestTemplate restTemplate;
 
-    public EvaluationService(EvaluationRepository evaluationRepository) {
-        this.evaluationRepository = evaluationRepository;
-        this.restTemplate = new RestTemplate();
-    }
+public EvaluationService(
+        EvaluationRepository evaluationRepository,
+        RestTemplate restTemplate) {
+    this.evaluationRepository = evaluationRepository;
+    this.restTemplate = restTemplate;
+}
+
 
     public Evaluation evaluateSubmission(String submissionId, int marksPerQuestion) {
 
